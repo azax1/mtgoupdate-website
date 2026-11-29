@@ -23,10 +23,7 @@ function displaySchedule(fixSliders = true) {
   }
 
   document.getElementById("localTime").innerHTML =
-    moment
-      .unix(today.valueOf() / 1000)
-      .tz(timeZone)
-      .format("hh:mm:ss A") + ` (${timeZone})`;
+    moment.tz(timeZone).format("hh:mm:ss A") + ` (${timeZone})`;
 
   let end = getCubeEndTimestamp() / 1000;
   if (new Date().getTime() < end * 1000) {
@@ -58,9 +55,8 @@ function displaySchedule(fixSliders = true) {
   }
 
   let greyOutTs = undefined;
-  let now = new Date();
-  if (today.toDateString() === now.toDateString()) {
-    greyOutTs = now.getTime() / 1000;
+  if (today.toDateString() === getTodayInZone(timeZone).toDateString()) {
+    greyOutTs = Date.now() / 1000;
   }
   if (localStorage.getItem("calendarStyle") === "fixed") {
     while (today.getDay() !== 1) {

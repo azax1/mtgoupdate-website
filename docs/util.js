@@ -90,7 +90,8 @@ function initializePageAndParameters(
   suppliedDate = null
 ) {
   suppliedDate || setColorMode(getColorMode());
-  let today = new Date();
+  const timeZone = getTimeZone();
+  let today = getTodayInZone(timeZone);
   // let urlDate;
   // if (url.searchParams.get("date")) {
   //   urlDate = new Date(url.searchParams.get("date"));
@@ -172,15 +173,25 @@ function initializePageAndParameters(
     };
   }
 
-  let timeZone;
+  return [today, timeZone, eventFilter];
+}
+
+// the ?timeZone= parameter if it's a real zone, otherwise the browser's own
+function getTimeZone() {
   try {
-    timeZone = Intl.DateTimeFormat(undefined, {
+    return Intl.DateTimeFormat(undefined, {
       timeZone: new URLSearchParams(window.location.search).get("timeZone"),
     }).resolvedOptions().timeZone;
   } catch (e) {
-    timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
   }
-  return [today, timeZone, eventFilter];
+}
+
+// today's date in timeZone, which isn't always the browser's date (e.g. 11pm in New York is already tomorrow in Paris)
+// noon so that it can't fall in a local DST gap and roll over to a different day
+function getTodayInZone(timeZone) {
+  const now = moment.tz(timeZone);
+  return new Date(now.year(), now.month(), now.date(), 12);
 }
 
 function verbosify(event) {

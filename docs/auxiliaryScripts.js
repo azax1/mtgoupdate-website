@@ -198,19 +198,19 @@ $(function () {
     .datepicker({
       dateFormat: "yy-mm-dd",
       minDate: new Date(2026, 6, 1),
-      defaultDate: new Date(),
-      setDate: new Date(),
+      defaultDate: getTodayInZone(getTimeZone()),
+      setDate: getTodayInZone(getTimeZone()),
       maxDate: new Date(2026, 11, 31),
       onClose: function () {
         var input = $(this).datepicker("getDate");
         if (!input || !(input instanceof Date)) {
-          input = new Date();
+          input = getTodayInZone(getTimeZone());
           $(this).datepicker("setDate", input);
         }
         displaySchedule();
       },
     })
-    .datepicker("setDate", new Date());
+    .datepicker("setDate", getTodayInZone(getTimeZone()));
 });
 
 $(function () {
