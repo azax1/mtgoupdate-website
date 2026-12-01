@@ -67,7 +67,7 @@ function getRCQData() {
             [11, 27, {7: "Limited (TRK) Super Qualifier"}],
 
             [12, 5, {8: "Modern Showcase Qualifier (invite-only)"}],
-            [12, 6, {6: "Pioneer Showcase Qualifier (invite-only)"}],
+            [12, 6, {8: "Pioneer Showcase Qualifier (invite-only)"}],
             [12, 12, {6: "Standard Showcase Qualifier (invite-only)"}],
             [12, 13, {8: "Legacy Showcase Qualifier (invite-only)"}],
 
