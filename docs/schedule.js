@@ -79,21 +79,23 @@ function insertEvent(normal, special, isReplacement) {
 }
 
 // Events that don't replace other events at the same time
-// Usually RCQs, but also for weird one-off events like Eternal Weekend
+// Usually RCQs and LCQs, but also for weird one-off events like Eternal Weekend
 function getRCQs() {
 	let ret = new Map();
 
 	getRCQData().forEach(
 		([year, month, day, events]) => ret.set(new Date(year, month, day).toDateString(), events)
 	);
-	addCurrentYearDSTDates(ret);
+	addLCQs(ret);
+	addDSTDates(ret);
 	addCubeEvents(ret);
 	addVegasQualifiers(ret);
 	
 	return ret;
 }
 
-// Events that replace other events at the same time (Showcases replace Challenges, LCQs replace Prelims)
+// Events that replace other events at the same time (Showcases replace Challenges)
+// Also deletes Constructed Prelims during the LCQ window, though the LCQs themselves are added in getRCQs
 // Also useful for weird one-off changes to the schedule, e.g. cancelled Challenges due to nearby RCQs of the same format
 function getShowcasesAndLCQs() {
 	let ret = new Map();
@@ -116,16 +118,21 @@ function getShowcasesAndLCQs() {
 		ret.set(new Date(lcqYear, lcqMonth, lcqDay + day).toDateString(), lcqs);
 	}
 
-	getHackishLCQCorrections().forEach(
-		([year, month, day, hour, correctedEvent]) =>
-		ret.get(new Date(year, month, day, hour).toDateString())[hour] = correctedEvent + " LCQ"
-	);
-
 	return ret;
 }
 
-function addCurrentYearDSTDates(rcqs) {
-	getCurrentYearDSTDates().forEach(date =>
+// LCQs run alongside whatever else is scheduled at that time
+function addLCQs(rcqs) {
+	getHackishLCQCorrections().forEach(([year, month, day, hour, format]) => {
+		const date = new Date(year, month, day).toDateString();
+		const events = rcqs.get(date) || {};
+		events[hour] = events[hour] ? events[hour] + "&" + format + " LCQ" : format + " LCQ";
+		rcqs.set(date, events);
+	});
+}
+
+function addDSTDates(rcqs) {
+	getDSTDates().forEach(date =>
 		{
 			if (rcqs.get(date.toDateString()) === undefined) {
 				rcqs.set(date.toDateString(), {2: "DST"});

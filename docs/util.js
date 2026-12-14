@@ -16,8 +16,8 @@ function isMocsFormat(str) {
     str.includes("Standard") ||
     (str.includes("Modern") && !str.includes("NBL") && !str.includes("Premodern")) ||
     str.includes("Legacy") ||
-    str.includes("Pioneer")
-    // (str.includes("Vintage") && !str.includes("Cube"))
+    (str.includes("Vintage") && !str.includes("Cube"))
+    // str.includes("Pioneer")
   );
 }
 

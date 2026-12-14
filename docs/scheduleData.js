@@ -11,14 +11,14 @@ function getBaseSchedule() {
         `Limited ${pr}`, `Modern ${ch} (32-player)`, null, null, null, null];
     const tues = [null, `Modern ${ch} (16-player)`, null, `Pauper ${ch} (16-player)`, null, null,
         `Legacy ${ch} (32-player)`, `plus&Limited ${pr}&minus`, null, `Premodern ${ch} (16-player)`, `plus&Standard ${ch} (32-player)&minus`, null,
-		null, `Modern ${ch} (32-player)`, null, null, `Limited ${pr}`, `plus&Modern ${ch} (32-player)&minus`,
+		null, `Modern ${ch} (32-player)`, null, `Premodern ${ch} (16-player)`, `Limited ${pr}`, `plus&Modern ${ch} (32-player)&minus`,
         null, null, null, null, null, null];
-    const wed = [`Standard ${ch} (16-player)`, null, null, null, null, `Pauper ${ch} (32-player)`,
+    const wed = [`Standard ${ch} (16-player)`, null, null, null, null, `Pauper ${ch} (16-player)`,
         null, null, null, `Modern ${ch} (32-player)`, null, `Limited ${pr}`,
-		null, null, `Legacy ${ch} (32-player)`, null, null, null,
+		null, null, `Legacy ${ch} (32-player)`, null, null, `Premodern ${ch} (16-player)`,
         `Standard ${ch} (16-player)`, null, null, `Limited ${pr}`, null, null];
     const thur = [null, null, null, `Standard ${ch} (16-player)`, null, null,
-        `Modern ${ch} (32-player)`, `Limited ${pr}`, `Vintage ${ch} (32-player)`, null, `Premodern ${ch} (16-player)`, null,
+        `Modern ${ch} (32-player)`, `Limited ${pr}`, `Vintage ${ch} (32-player)`, null, null, null,
 		`Pauper ${ch} (32-player)`, null, null, `Pioneer ${ch} (32-player)`, `Limited ${pr}`, `Standard ${ch} (32-player)`,
         null, null, null, null, null, null];
     const fri = [null, null, `Limited ${pr}`, null, null, null,
@@ -34,38 +34,6 @@ function getBaseSchedule() {
 
 function getRCQData() {
     return [
-            [7, 25, {8: "Modern Showcase Qualifier (invite-only)"}],
-            [7, 26, {8: "Pauper Showcase Qualifier (invite-only)"}],
-            [8, 1, {6: "Standard Showcase Qualifier (invite-only)"}],
-            [8, 2, {8: "Legacy Showcase Qualifier (invite-only)"}],
-            [8, 8, {7: "Limited (MSH) MOCS Showcase Open"}],
-            [8, 9, {7: "Limited (MSH) MOCS Showcase Open"}],
-
-            [8, 15, {7: "Modern Super Qualifier"}],
-            [8, 16, {10: "NRG Series MTGO Sealed Showdown"}],
-            
-            [9, 5, {14: "Limited (HOB) Qualifier"}],
-            [9, 6, {7: "Pioneer Super Qualifier"}],
-            [9, 7, {7: "Limited (HOB) Super Qualifier"}],
-            [9, 13, {0: "Pioneer Qualifier"}],
-            [9, 19, {7: "Modern Qualifier"}],
-            [9, 20, {7: "Pauper Super Qualifier"}],
-            [9, 27, {7: "Vintage Qualifier"}],
-
-            [10, 3, {7: "Modern Super Qualifier"}],
-            [10, 4, {7: "Limited (FRA) Super Qualifier"}],
-            [10, 11, {7: "Limited (FRA) Qualifier"}],
-            [10, 16, {7: "Limited (FRA) Super Qualifier"}],
-            [10, 18, {0: "Limited (FRA) Qualifier"}],
-            [10, 24, {1: "Limited (FRA) Super Qualifier"}],
-            [10, 30, {7: "Pioneer Super Qualifier"}],
-
-            [11, 8, {7: "Legacy Super Qualifier"}],
-            [11, 14, {1: "Standard Qualifier"}],
-            [11, 15, {7: "Standard Super Qualifier"}],
-            [11, 26, {7: "Modern Qualifier"}],
-            [11, 27, {7: "Limited (TRK) Super Qualifier"}],
-
             [12, 5, {8: "Modern Showcase Qualifier (invite-only)"}],
             [12, 6, {8: "Pioneer Showcase Qualifier (invite-only)"}],
             [12, 12, {6: "Standard Showcase Qualifier (invite-only)"}],
@@ -74,29 +42,56 @@ function getRCQData() {
             [12, 19, {7: "Limited (TRK) MOCS Showcase Open"}],
             [12, 20, {7: "Limited (TRK) MOCS Showcase Open"}],
 
+            [12, 26, {7: "Pauper Super Qualifier"}],
+            [12, 27, {7: "Legacy Super Qualifier"}],
+            [12, 28, {7: "Limited (TRK) Super Qualifier"}],
+            [12, 29, {7: "Modern Super Qualifier"}],
+            [12, 30, {7: "Standard Super Qualifier"}],
+            [12, 31, {0: "Limited (TRK) Qualifier"}],
+
+            [1, 1, {14: "Pioneer Qualifier"}],
+            [1, 9, {1: "Legacy Qualifier"}],
+            [1, 10, {7: "Vintage Super Qualifier"}],
+            [1, 15, {14: "Limited (TRK) Qualifier"}],
+            [1, 18, {7: "Standard Qualifier"}],
+            [1, 24, {1: "Pauper Qualifier"}],
+
+            [2, 6, {1: "Modern Super Qualifier"}],
+            [2, 7, {7: "Limited (NAU) Super Qualifier"}],
+            [2, 13, {7: "Standard Qualifier"}],
+            [2, 14, {7: "Pioneer Super Qualifier"}],
+            [2, 15, {7: "Limited (NAU) Super Qualifier"}],
+            [2, 26, {7: "Limited (NAU) Qualifier"}],
+            [2, 28, {7: "Modern Super Qualifier"}],
+
+            [3, 5, {14: "Limited (NAU) Super Qualifier"}],
+
+            [3, 20, {8: "Modern Showcase Qualifier (invite-only)"}],
+            [3, 21, {8: "Vintage Showcase Qualifier (invite-only)"}],
+            [3, 27, {6: "Standard Showcase Qualifier (invite-only)"}],
+            [3, 28, {8: "Legacy Showcase Qualifier (invite-only)"}],
+
+            [4, 3, {7: "Limited (NAU) MOCS Showcase Open"}],
+            [4, 4, {7: "Limited (NAU) MOCS Showcase Open"}],
     ].map(supplyYearAndDecrementMonth);
 }
 
 function getShowcaseData() {
     return [
-        [8, 19, {0: "Limited Prelim", 1: null, 2: "Modern Prelim", 3: "Legacy Prelim",
-                4: null, 5: "Pauper Challenge (32-player)", 6: null, 7: "Limited Prelim",
-                8: "Standard Prelim"} ],
+        [1, 2, {8: "Vintage Showcase Challenge", 10: null}],
+        [1, 3, {8: "Legacy Showcase Challenge&plus&minus"}],
+        [1, 16, {8: "Modern Showcase Challenge&plus&minus"}],
+        [1, 17, {8: "Standard Showcase Challenge", 15: null}],
+        [1, 30, {8: "Vintage Showcase Challenge", 10: null}],
+        [1, 31, {8: "Legacy Showcase Challenge&plus&minus"}],
 
-        [8, 22, {6: "Standard Showcase Challenge"}],
-        [8, 23, {8: "Legacy Showcase Challenge&plus&minus"}],
-        [8, 29, {8: "Modern Showcase Challenge&plus&minus"}],
-        [8, 30, {6: "Premodern Challenge (32-player)&Pioneer Showcase Challenge"}],
+        [2, 20, {8: "Modern Showcase Challenge&plus&minus"}],
+        [2, 21, {7: "Standard Showcase Challenge", 15: null}],
 
-        [10, 17, {8: "Modern Showcase Challenge&plus&minus"}],
-        [10, 25, {8: "Legacy Showcase Challenge&plus&minus"}],
-        [10, 31, {6: "Standard Showcase Challenge"}],
-        [11, 1, {6: "Premodern Challenge (16-player)&Pioneer Showcase Challenge", 12: null}],
-
-        [11, 21, {6: "Standard Showcase Challenge"}],
-        [11, 22, {8: "Legacy Showcase Challenge&plus&minus"}],
-        [11, 28, {8: "Modern Showcase Challenge&plus&minus"}],
-        [11, 29, {8: "Pioneer Showcase Challenge", 12: null}],
+        [3, 6, {8: "Modern Showcase Challenge&plus&minus"}],
+        [3, 7, {8: "Standard Showcase Challenge", 15: null}],
+        [3, 13, {8: "Vintage Showcase Challenge", 10: null}],
+        [3, 14, {8: "Legacy Showcase Challenge&plus&minus"}],
     ].map(supplyYearAndDecrementMonth);
 }
 
@@ -192,13 +187,15 @@ function supplyYearAndDecrementMonth(data) {
     return [getInferredYear(new Date(), data[0]), data[0] - 1, ...data.slice(1)];
 }
 
-function getCurrentYearDSTDates() {
-	let year = new Date().getFullYear();
-	let march = new Date(year, 2, 8 + ((7 - new Date(year, 2, 1).getDay()) % 7));
-	let nov = new Date(year, 10, 1 + ((7 - new Date(year, 10, 1).getDay()) % 7));
-    return [march, nov];
+// this year's and next year's, since a season that starts in December can be browsed into next March
+function getDSTDates() {
+	const thisYear = new Date().getFullYear();
+	return [thisYear, thisYear + 1].flatMap(year => [
+		new Date(year, 2, 8 + ((7 - new Date(year, 2, 1).getDay()) % 7)),
+		new Date(year, 10, 1 + ((7 - new Date(year, 10, 1).getDay()) % 7))
+	]);
 }
 
 function getLCQStartDate() {
-    return supplyYearAndDecrementMonth([11, 29]);
+    return supplyYearAndDecrementMonth([3, 14]);
 }

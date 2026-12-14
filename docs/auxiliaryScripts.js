@@ -197,10 +197,10 @@ $(function () {
   $("#datepicker")
     .datepicker({
       dateFormat: "yy-mm-dd",
-      minDate: new Date(2026, 6, 1),
+      minDate: new Date(2026, 11, 1),
       defaultDate: getTodayInZone(getTimeZone()),
       setDate: getTodayInZone(getTimeZone()),
-      maxDate: new Date(2026, 11, 31),
+      maxDate: new Date(2027, 3, 30),
       onClose: function () {
         var input = $(this).datepicker("getDate");
         if (!input || !(input instanceof Date)) {
